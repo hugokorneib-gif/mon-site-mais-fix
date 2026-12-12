@@ -1,2 +1,4 @@
-<section class="page-width section"><div class="empty-state"><p class="eyebrow">WattUrban · 404</p><h1 class="display-title">{{ '404.title' | t }}</h1><p>{{ '404.text' | t }}</p><a class="button" href="{{ routes.root_url }}">{{ '404.button' | t }}</a></div></section>
+{% assign models_collection = collections['nos-modeles'] %}
+{% assign accessories_collection = collections['electric-scooter-accessories'] %}
+<section class="page-width section"><div class="empty-state"><p class="eyebrow">WattUrban · 404</p><h1 class="display-title">{{ '404.title' | t }}</h1><p>{{ '404.text' | t }}</p><div class="hero__actions"><a class="button" href="{{ routes.root_url }}">{{ '404.button' | t }}</a><a class="text-link" href="{% if models_collection != blank %}{{ models_collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">Voir les modèles ↗</a><a class="text-link" href="{% if accessories_collection != blank %}{{ accessories_collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">Voir les accessoires ↗</a></div></div></section>
 {% schema %}{"name":"Page 404","settings":[]}{% endschema %}
