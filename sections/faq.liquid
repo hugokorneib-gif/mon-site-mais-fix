@@ -1,0 +1,13 @@
+<section id="faq" class="page-width section faq-section">
+  <div class="section__heading">
+    <div><p class="eyebrow">Besoin d’aide ?</p><h2>Les réponses<br><em>avant de commander.</em></h2></div>
+    <p class="section__intro">Les informations détaillées et les conditions applicables sont accessibles dans nos pages dédiées.</p>
+  </div>
+  <div class="faq-list">
+    <details><summary>Quel est le délai de livraison ?</summary><div class="product-details__content">Le délai et les frais sont confirmés avant expédition selon le produit et la destination. Consultez la <a href="/pages/livraison">page Livraison</a>.</div></details>
+    <details><summary>Puis-je me rétracter ?</summary><div class="product-details__content">Les conditions de retour et de rétractation sont détaillées dans la <a href="/pages/retours-et-retractation">page Retours et rétractation</a>.</div></details>
+    <details><summary>Quelles garanties s’appliquent ?</summary><div class="product-details__content">Les garanties légales applicables sont présentées dans la <a href="/pages/garanties">page Garanties</a>.</div></details>
+    <details><summary>Comment vous contacter avant l’achat ?</summary><div class="product-details__content">Écrivez à <a href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a> ou appelez le {{ shop.phone | default: '07 53 27 70 26' }}.</div></details>
+  </div>
+</section>
+{% schema %}{"name":"Questions fréquentes","settings":[],"presets":[{"name":"Questions fréquentes"}]}{% endschema %}

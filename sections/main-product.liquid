@@ -25,6 +25,12 @@
       <details><summary>Garantie</summary><div class="product-details__content">Les garanties légales applicables sont détaillées sur la <a href="/pages/garanties">page Garanties</a>.</div></details>
       <details><summary>Une question avant l’achat ?</summary><div class="product-details__content">Contactez WattUrban à <a href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a> ou au {{ shop.phone | default: '07 53 27 70 26' }}.</div></details>
     </div>
+    {% assign accessories_collection = collections['electric-scooter-accessories'] %}
+    {% unless product.collections contains accessories_collection %}
+      {% if accessories_collection != blank and accessories_collection.products_count > 0 %}
+        <div class="product-cross-sell"><p class="eyebrow">À associer à votre équipement</p><h2>Accessoires utiles</h2><div class="product-cross-sell__grid">{% for accessory in accessories_collection.products limit: 3 %}{% render 'product-card', product: accessory %}{% endfor %}</div></div>
+      {% endif %}
+    {% endunless %}
     {% if section.settings.show_share %}<a class="text-link" href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url | append: product.url | url_encode }}">Partager ce produit ↗</a>{% endif %}
   </div>
 </section>
