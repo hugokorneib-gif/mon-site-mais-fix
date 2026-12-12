@@ -4,7 +4,8 @@
   <div class="product-gallery" aria-label="Images de {{ product.title | escape }}">
     {% if product.images.size > 0 %}
       {% for image in product.images %}
-        <div class="product-gallery__item{% if forloop.first %} product-gallery__item--featured{% endif %}">{{ image | image_url: width: 1600 | image_tag: widths: '480, 720, 1000, 1400, 1600', sizes: '(min-width: 901px) 52vw, 100vw', loading: 'lazy', alt: image.alt | default: product.title }}</div>
+        {% assign image_loading = 'lazy' %}{% if forloop.first %}{% assign image_loading = 'eager' %}{% endif %}
+        <div class="product-gallery__item{% if forloop.first %} product-gallery__item--featured{% endif %}">{{ image | image_url: width: 1600 | image_tag: widths: '480, 720, 1000, 1400, 1600', sizes: '(min-width: 901px) 52vw, 100vw', loading: image_loading, alt: image.alt | default: product.title }}</div>
       {% endfor %}
     {% else %}<div class="product-gallery__empty">Image bientôt disponible</div>{% endif %}
   </div>
@@ -25,6 +26,7 @@
       <details><summary>Garantie</summary><div class="product-details__content">Les garanties légales applicables sont détaillées sur la <a href="/pages/garanties">page Garanties</a>.</div></details>
       <details><summary>Une question avant l’achat ?</summary><div class="product-details__content">Contactez WattUrban à <a href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a> ou au {{ shop.phone | default: '07 53 27 70 26' }}.</div></details>
     </div>
+    {% for block in section.blocks %}{% render block %}{% endfor %}
     {% assign accessories_collection = collections['electric-scooter-accessories'] %}
     {% unless product.collections contains accessories_collection %}
       {% if accessories_collection != blank and accessories_collection.products_count > 0 %}
@@ -34,4 +36,4 @@
     {% if section.settings.show_share %}<a class="text-link" href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url | append: product.url | url_encode }}">Partager ce produit ↗</a>{% endif %}
   </div>
 </section>
-{% schema %}{"name":"Produit principal","settings":[{"type":"checkbox","id":"show_dynamic_checkout","label":"Afficher le bouton de paiement dynamique","default":false},{"type":"checkbox","id":"show_share","label":"Afficher un lien de partage","default":false}]}{% endschema %}
+{% schema %}{"name":"Produit principal","settings":[{"type":"checkbox","id":"show_dynamic_checkout","label":"Afficher le bouton de paiement dynamique","default":false},{"type":"checkbox","id":"show_share","label":"Afficher un lien de partage","default":false}],"blocks":[{"type":"@app"}]}{% endschema %}

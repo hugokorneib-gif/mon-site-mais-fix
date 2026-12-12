@@ -15,14 +15,14 @@
     {% assign models_collection = collections['nos-modeles'] %}
     {% assign nav_models_url = routes.all_products_collection_url %}
     {% if models_collection != blank %}{% assign nav_models_url = models_collection.url %}{% endif %}
-    {% assign nav_contact_url = 'mailto:' | append: shop.email %}
     {% assign nav_accessories_url = '/collections/electric-scooter-accessories' %}
     {% if accessories_collection != blank %}{% assign nav_accessories_url = accessories_collection.url %}{% endif %}
     <nav class="header__nav" aria-label="Navigation principale">
-      <a href="{{ routes.root_url }}">Accueil</a>
-      <a href="{{ nav_models_url }}">Nos Modèles</a>
-      <a href="{{ nav_accessories_url }}">Nos Accessoires</a>
-      <a href="{{ nav_contact_url }}">Contact</a>
+      {% if section.settings.menu != blank %}
+        {% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
+      {% else %}
+        <a href="{{ routes.root_url }}">Accueil</a><a href="{{ nav_models_url }}">Nos Modèles</a><a href="{{ nav_accessories_url }}">Nos Accessoires</a>{% if shop.email != blank %}<a href="mailto:{{ shop.email | escape }}">Contact</a>{% endif %}
+      {% endif %}
     </nav>
     <div class="header__tools">
       {% if section.settings.show_search %}<a class="header__action" href="{{ routes.search_url }}" aria-label="{{ 'general.search.title' | t }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="header__action--label">Recherche</span></a>{% endif %}
@@ -31,10 +31,11 @@
     </div>
   </div>
   <nav id="MobileMenu" class="page-width mobile-menu" data-mobile-menu hidden aria-label="Navigation mobile">
-    <a href="{{ routes.root_url }}">Accueil</a>
-    <a href="{{ nav_models_url }}">Nos Modèles</a>
-    <a href="{{ nav_accessories_url }}">Nos Accessoires</a>
-    <a href="{{ nav_contact_url }}">Contact</a>
+    {% if section.settings.menu != blank %}
+      {% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
+    {% else %}
+      <a href="{{ routes.root_url }}">Accueil</a><a href="{{ nav_models_url }}">Nos Modèles</a><a href="{{ nav_accessories_url }}">Nos Accessoires</a>{% if shop.email != blank %}<a href="mailto:{{ shop.email | escape }}">Contact</a>{% endif %}
+    {% endif %}
   </nav>
 </header>
 {% schema %}

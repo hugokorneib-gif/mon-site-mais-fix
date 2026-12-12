@@ -8,12 +8,12 @@ Le thème comprend l’accueil configurable, les collections et leurs tris, les 
 
 Les modèles `templates/customers/*` sont les modèles de comptes client **classiques**. Si la boutique utilise les nouveaux comptes client Shopify, les pages de connexion et d’espace client sont hébergées par Shopify et se personnalisent dans **Paramètres → Paiement → Comptes client → Modifier** (éditeur de paiement et comptes), pas avec les templates Liquid du thème. Le correctif de couleur du footer, lui, s’applique à la newsletter du thème.
 
-Le code WATTNOEL5 est affiché comme une offre de bienvenue de 5 % pour les nouveaux clients sans commande antérieure, à usage unique par client, non cumulable et valable jusqu’au 25 décembre 2026 à 23 h 59 (heure de Paris). Les conditions et la date sont également configurées dans les paramètres du thème. L’inscription newsletter du panier et du footer demande une action positive avec une case de consentement initialement décochée. Dans le footer clair, le placeholder e-mail et la phrase de consentement sont désormais en gris foncé pour rester lisibles.
+Le code WATT5 est affiché comme une remise de 5 € dès 100 € d’achat, à usage unique par client et valable jusqu’au 31 janvier 2027 à 23 h 59 (heure de Paris), selon la configuration actuelle de Shopify. Vérifier toute modification dans l’Admin avant communication commerciale. L’inscription newsletter du panier et du footer demande une action positive avec une case de consentement initialement décochée.
 
 ## Installation Shopify
 
 1. Publier et organiser les produits et collections dans l’Admin Shopify; créer ou vérifier les menus et les pages légales/contact.
-2. Vérifier que la réduction WATTNOEL5 de l’Admin correspond aux conditions affichées dans le thème.
+2. Vérifier que la réduction WATT5 de l’Admin correspond aux conditions affichées dans le thème.
 3. Depuis un environnement disposant de Shopify CLI et des permissions `read_themes`/`write_themes`, valider le thème : `shopify theme check --path . --no-input`.
 4. Téléverser comme thème non publié : `shopify theme push --unpublished --path .` puis prévisualiser le thème dans Shopify.
 5. Après vérification du rendu, de la configuration des comptes et du catalogue, publier depuis Shopify Admin ou avec `shopify theme publish`.

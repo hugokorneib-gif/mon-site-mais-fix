@@ -4,7 +4,9 @@
     "values": { "type": "value-strip", "blocks": { "value1": { "type": "message", "settings": { "text": "Paiement sécurisé" } }, "value2": { "type": "message", "settings": { "text": "Délai confirmé avant expédition" } }, "value3": { "type": "message", "settings": { "text": "Retours selon conditions légales" } } }, "block_order": ["value1", "value2", "value3"], "settings": {} },
     "collections": { "type": "explore-collections", "blocks": { "scooters": { "type": "collection", "settings": { "collection": "nos-modeles", "title": "Trottinettes électriques" } }, "accessories": { "type": "collection", "settings": { "collection": "electric-scooter-accessories", "title": "Accessoires de mobilité" } } }, "block_order": ["scooters", "accessories"], "settings": {} },
     "featured": { "type": "featured-collection", "settings": {} },
-    "promo": { "type": "promo-offer", "settings": {} }
+    "promo": { "type": "promo-offer", "settings": {} },
+    "about": { "type": "about-story", "settings": {} },
+    "faq": { "type": "faq", "settings": {} }
   },
-  "order": ["hero", "values", "collections", "featured"]
+  "order": ["hero", "values", "collections", "featured", "promo", "about", "faq"]
 }

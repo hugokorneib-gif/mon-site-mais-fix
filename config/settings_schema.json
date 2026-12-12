@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "name": "Identité de marque",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Couleurs",
+    "settings": [
+      { "type": "color", "id": "color_ink", "label": "Texte principal", "default": "#1e2623" },
+      { "type": "color", "id": "color_forest", "label": "Vert principal", "default": "#23372f" },
+      { "type": "color", "id": "color_forest_light", "label": "Vert secondaire", "default": "#4d6950" },
+      { "type": "color", "id": "color_paper", "label": "Fond principal", "default": "#f4f4ed" },
+      { "type": "color", "id": "color_surface", "label": "Fond secondaire", "default": "#e8eae1" },
+      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#c8e36a" },
+      { "type": "color", "id": "color_muted", "label": "Texte secondaire", "default": "#72786f" }
+    ]
+  },
+  {
+    "name": "Promotion",
+    "settings": [
+      { "type": "checkbox", "id": "promo_enabled", "label": "Afficher la promotion", "default": true },
+      { "type": "text", "id": "promo_code", "label": "Code de réduction", "default": "WATT5" },
+      { "type": "text", "id": "promo_ends_at", "label": "Fin de la promotion (ISO)", "default": "2027-01-31T23:59:59+01:00", "info": "Doit correspondre aux conditions réellement configurées dans Shopify." }
+    ]
+  },
+  {
+    "name": "Affichage",
+    "settings": [
+      { "type": "checkbox", "id": "show_currency_code", "label": "Afficher le code devise", "default": false }
+    ]
+  }
+]
