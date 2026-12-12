@@ -16,9 +16,9 @@
     "color_surface": "#e8eae1",
     "color_accent": "#c8e36a",
     "color_muted": "#72786f",
-    "promo_code": "WATTNOEL5",
+    "promo_code": "WATT10",
     "promo_enabled": true,
-    "promo_ends_at": "2026-12-25T23:59:59+01:00",
+    "promo_ends_at": "2027-01-31T23:59:59+01:00",
     "show_currency_code": false,
     "content_for_index": [],
     "blocks": {
@@ -51,9 +51,9 @@
       "color_surface": "#e8eae1",
       "color_accent": "#c8e36a",
       "color_muted": "#72786f",
-      "promo_code": "WATTNOEL5",
+      "promo_code": "WATT10",
       "promo_enabled": true,
-      "promo_ends_at": "2026-12-25T23:59:59+01:00",
+      "promo_ends_at": "2027-01-31T23:59:59+01:00",
       "show_currency_code": false
     }
   }
