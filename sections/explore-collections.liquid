@@ -6,6 +6,10 @@
   <div class="collection-list">
     {% for block in section.blocks %}
       {% assign collection = block.settings.collection %}
+      {% if collection == blank and block.id == 'scooters' %}{% assign collection = collections['nos-modeles'] %}{% endif %}
+      {% if collection == blank and block.id == 'accessories' %}{% assign collection = collections['electric-scooter-accessories'] %}{% endif %}
+      {% if collection == blank and block.id == 'all' %}{% assign collection = collections['all'] %}{% endif %}
+      {% if collection != blank and collection.products_count > 0 %}
       <a class="collection-tile" href="{% if collection != blank %}{{ collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}" {{ block.shopify_attributes }}>
         {% if block.settings.image != blank %}
           {{ block.settings.image | image_url: width: 900 | image_tag: widths: '360, 600, 900', sizes: '(min-width: 701px) 33vw, 50vw', alt: block.settings.image.alt | default: block.settings.title }}
@@ -16,6 +20,7 @@
         {% endif %}
         <span>{{ block.settings.title | default: collection.title | default: 'Explorer la boutique' | escape }}</span>
       </a>
+      {% endif %}
     {% endfor %}
   </div>
 </section>
@@ -26,7 +31,7 @@
     { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "La mobilité à votre rythme" },
     { "type": "text", "id": "heading", "label": "Titre", "default": "Le bon équipement" },
     { "type": "text", "id": "heading_emphasis", "label": "Titre en italique", "default": "pour vos trajets." },
-    { "type": "textarea", "id": "intro", "label": "Texte", "default": "Choisissez les collections dans l’éditeur Shopify pour relier ces cartes aux articles réellement vendus." }
+    { "type": "textarea", "id": "intro", "label": "Texte", "default": "Découvrez les modèles et accessoires actuellement disponibles chez WattUrban." }
   ],
   "blocks": [{ "type": "collection", "name": "Collection", "settings": [{ "type": "collection", "id": "collection", "label": "Collection Shopify" }, { "type": "image_picker", "id": "image", "label": "Visuel éditorial" }, { "type": "text", "id": "title", "label": "Titre affiché", "default": "Explorer la collection" }] }],
   "max_blocks": 3,

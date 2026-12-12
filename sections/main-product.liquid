@@ -1,17 +1,30 @@
 {% assign selected_variant = product.selected_or_first_available_variant | default: product.variants.first %}
 {% assign product_form_id = 'ProductForm-' | append: section.id %}
 <section class="page-width product-layout">
-  <div class="product-layout__image">{% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 701px) 55vw, 100vw', alt: product.featured_image.alt | default: product.title }}{% endif %}</div>
+  <div class="product-gallery" aria-label="Images de {{ product.title | escape }}">
+    {% if product.images.size > 0 %}
+      {% for image in product.images %}
+        <div class="product-gallery__item{% if forloop.first %} product-gallery__item--featured{% endif %}">{{ image | image_url: width: 1600 | image_tag: widths: '480, 720, 1000, 1400, 1600', sizes: '(min-width: 901px) 52vw, 100vw', loading: 'lazy', alt: image.alt | default: product.title }}</div>
+      {% endfor %}
+    {% else %}<div class="product-gallery__empty">Image bientôt disponible</div>{% endif %}
+  </div>
   <div class="product-layout__details">
     <p class="eyebrow">{{ product.vendor | default: shop.name | escape }}</p><h1>{{ product.title | escape }}</h1>
     <p class="product-layout__price"><span data-variant-price>{{ selected_variant.price | money }}</span><s class="price--compare" data-variant-compare{% unless selected_variant.compare_at_price > selected_variant.price %} hidden{% endunless %}>{% if selected_variant.compare_at_price > selected_variant.price %}{{ selected_variant.compare_at_price | money }}{% endif %}</s></p>
+    <div class="product-trust" aria-label="Informations de confiance"><span><b aria-hidden="true">✓</b> Paiement sécurisé</span><span><b aria-hidden="true">✓</b> Délai confirmé avant expédition</span><span><b aria-hidden="true">✓</b> Retours selon conditions légales</span></div>
     {% form 'product', product, id: product_form_id %}
       {% if product.variants.size > 1 %}<div class="field"><label for="VariantSelect-{{ section.id }}">{{ 'products.choose_option' | t }}</label><select id="VariantSelect-{{ section.id }}" name="id" data-variant-select>{% for variant in product.variants %}<option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}" data-available="{{ variant.available }}"{% if variant.id == selected_variant.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }}{% unless variant.available %} — {{ 'products.sold_out' | t }}{% endunless %}</option>{% endfor %}</select></div>{% else %}<input type="hidden" name="id" value="{{ selected_variant.id }}">{% endif %}
-      <div class="field"><label for="Quantity-{{ section.id }}">{{ 'products.quantity' | t }}</label><input class="quantity-input" id="Quantity-{{ section.id }}" type="number" name="quantity" min="1" value="1"></div>
+      {% unless product.product_type contains 'Trottinette' %}<div class="field"><label for="Quantity-{{ section.id }}">{{ 'products.quantity' | t }}</label><input class="quantity-input" id="Quantity-{{ section.id }}" type="number" name="quantity" min="1" value="1"></div>{% endunless %}
       <div class="product-form__actions"><button class="button" type="submit" name="add" data-add-to-cart data-add-label="{{ 'products.add_to_cart' | t | escape }}" data-sold-label="{{ 'products.sold_out' | t | escape }}"{% unless selected_variant.available %} disabled{% endunless %}>{% if selected_variant.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</button>{% if section.settings.show_dynamic_checkout %}{{ form | payment_button }}{% endif %}</div>
       {% if form.errors %}<div class="form-status form-status--error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
     {% endform %}
-    <div class="product-description rte">{{ product.description }}</div>
+    <div class="product-details">
+      <details open><summary>Caractéristiques et description</summary><div class="product-details__content product-description rte">{{ product.description }}</div></details>
+      <details><summary>Livraison</summary><div class="product-details__content">Le délai et les frais de livraison sont confirmés avant expédition selon le produit et la destination. Consultez la <a href="/pages/livraison">page Livraison</a>.</div></details>
+      <details><summary>Retours et rétractation</summary><div class="product-details__content">Les retours sont encadrés par les conditions légales applicables. Consultez la <a href="/pages/retours-et-retractation">page Retours et rétractation</a>.</div></details>
+      <details><summary>Garantie</summary><div class="product-details__content">Les garanties légales applicables sont détaillées sur la <a href="/pages/garanties">page Garanties</a>.</div></details>
+      <details><summary>Une question avant l’achat ?</summary><div class="product-details__content">Contactez WattUrban à <a href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a> ou au {{ shop.phone | default: '07 53 27 70 26' }}.</div></details>
+    </div>
     {% if section.settings.show_share %}<a class="text-link" href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url | append: product.url | url_encode }}">Partager ce produit ↗</a>{% endif %}
   </div>
 </section>
