@@ -16,7 +16,7 @@
     "color_surface": "#e8eae1",
     "color_accent": "#c8e36a",
     "color_muted": "#72786f",
-    "promo_code": "WATT10",
+    "promo_code": "WATT5",
     "promo_enabled": true,
     "promo_ends_at": "2027-01-31T23:59:59+01:00",
     "show_currency_code": false,
@@ -51,7 +51,7 @@
       "color_surface": "#e8eae1",
       "color_accent": "#c8e36a",
       "color_muted": "#72786f",
-      "promo_code": "WATT10",
+      "promo_code": "WATT5",
       "promo_enabled": true,
       "promo_ends_at": "2027-01-31T23:59:59+01:00",
       "show_currency_code": false

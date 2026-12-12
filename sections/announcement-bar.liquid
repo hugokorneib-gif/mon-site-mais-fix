@@ -1,7 +1,7 @@
 {% if settings.promo_enabled %}
   <div class="announcement" data-promo-expiry="{{ settings.promo_ends_at | escape }}">
     <span class="announcement__mark" aria-hidden="true">✳</span>
-    <span>−10 % sur votre commande avec <strong>{{ settings.promo_code | escape }}</strong> — une utilisation par client, jusqu’au 31 janvier 2027.</span>
+    <span>5 € offerts dès 100 € avec <strong>{{ settings.promo_code | escape }}</strong> — une utilisation par client, jusqu’au 31 janvier 2027.</span>
     <a href="{{ routes.root_url }}discount/{{ settings.promo_code | url_encode }}?redirect=%2Fcollections%2Fall">En profiter</a>
   </div>
 {% endif %}
