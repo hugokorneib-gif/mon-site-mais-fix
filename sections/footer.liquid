@@ -28,6 +28,11 @@
       {% if shop.policies.terms_of_service != blank %}<a href="{{ shop.policies.terms_of_service.url }}">Conditions de service</a>{% endif %}
       {% if shop.policies.refund_policy != blank %}<a href="{{ shop.policies.refund_policy.url }}">Retours et remboursements</a>{% endif %}
       {% if shop.policies.shipping_policy != blank %}<a href="{{ shop.policies.shipping_policy.url }}">Livraison</a>{% endif %}
+      <a href="/pages/mentions-legales">Mentions légales</a>
+      <a href="/pages/cgv">CGV</a>
+      <a href="/pages/livraison">Livraison</a>
+      <a href="/pages/retours-et-retractation">Retours et rétractation</a>
+      <a href="/pages/garanties">Garanties</a>
       {% if shop.email != blank %}<a href="mailto:{{ shop.email | escape }}">Contact</a>{% endif %}
     </div>
   </div>
