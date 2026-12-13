@@ -1,6 +1,9 @@
 {% assign product_text = product.description | strip_html | downcase %}
+{% assign spec_weight = product.metafields.watturban.spec_weight.value %}
+{% assign spec_foldable = product.metafields.watturban.spec_foldable.value %}
+{% assign spec_range = product.metafields.watturban.spec_range.value %}
 <div class="product-spec-summary" aria-label="Résumé des caractéristiques">
-  <span><strong>Pliable</strong> : {% if product_text contains 'pliable' %}Oui{% else %}À confirmer{% endif %}</span>
-  <span><strong>Autonomie</strong> : {% if product_text contains 'autonomie' %}voir la fiche{% else %}Non renseignée{% endif %}</span>
-  <span><strong>Poids</strong> : {% if product_text contains 'poids' %}voir la fiche{% else %}Non renseigné{% endif %}</span>
+  <span><strong>Pliable</strong> : {% if spec_foldable != blank %}{{ spec_foldable | escape }}{% elsif product_text contains 'pliable' %}Oui{% else %}À confirmer{% endif %}</span>
+  <span><strong>Autonomie</strong> : {% if spec_range != blank %}{{ spec_range | escape }}{% elsif product_text contains 'autonomie' %}voir la fiche{% else %}Non renseignée{% endif %}</span>
+  <span><strong>Poids</strong> : {% if spec_weight != blank %}{{ spec_weight | escape }}{% elsif product_text contains 'poids' %}voir la fiche{% else %}Non renseigné{% endif %}</span>
 </div>
