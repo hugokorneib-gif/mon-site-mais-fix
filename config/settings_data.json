@@ -19,6 +19,11 @@
     "promo_code": "WATT5",
     "promo_enabled": true,
     "promo_ends_at": "2027-01-31T23:59:59+01:00",
+    "support_email": "watturban@gmail.com",
+    "shipping_standard_price": "7,99 €",
+    "shipping_free_threshold": "65 €",
+    "shipping_express_price": "10,99 €",
+    "shipping_delivery_time": "5 à 7 jours maximum",
     "show_currency_code": false,
     "content_for_index": [],
     "blocks": {
@@ -54,6 +59,11 @@
       "promo_code": "WATT5",
       "promo_enabled": true,
       "promo_ends_at": "2027-01-31T23:59:59+01:00",
+      "support_email": "watturban@gmail.com",
+      "shipping_standard_price": "7,99 €",
+      "shipping_free_threshold": "65 €",
+      "shipping_express_price": "10,99 €",
+      "shipping_delivery_time": "5 à 7 jours maximum",
       "show_currency_code": false
     }
   }
