@@ -4,10 +4,10 @@
     <p class="section__intro">Les informations détaillées et les conditions applicables sont accessibles dans nos pages dédiées.</p>
   </div>
   <div class="faq-list">
-    <details><summary>Quel est le délai de livraison ?</summary><div class="product-details__content">Le délai et les frais sont confirmés avant expédition selon le produit et la destination. Consultez la <a href="/pages/livraison">page Livraison</a>.</div></details>
+    <details><summary>Quels sont les frais de livraison ?</summary><div class="product-details__content">Standard : {{ settings.shipping_standard_price | default: '7,99 €' }}. Livraison standard offerte dès {{ settings.shipping_free_threshold | default: '65 €' }} d’achat. Express : {{ settings.shipping_express_price | default: '10,99 €' }}. Le délai de transit est confirmé avant expédition tant qu’il n’est pas renseigné avec une valeur vérifiée. Consultez la <a href="/pages/livraison">page Livraison</a>.</div></details>
     <details><summary>Puis-je me rétracter ?</summary><div class="product-details__content">Les conditions de retour et de rétractation sont détaillées dans la <a href="/pages/retours-et-retractation">page Retours et rétractation</a>.</div></details>
     <details><summary>Quelles garanties s’appliquent ?</summary><div class="product-details__content">Les garanties légales applicables sont présentées dans la <a href="/pages/garanties">page Garanties</a>.</div></details>
-    <details><summary>Comment vous contacter avant l’achat ?</summary><div class="product-details__content">Écrivez à <a href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a> ou appelez le {{ shop.phone | default: '07 53 27 70 26' }}.</div></details>
+    <details><summary>Comment vous contacter avant l’achat ?</summary><div class="product-details__content">{% assign support_email = settings.support_email | default: shop.email %}Écrivez à <a href="mailto:{{ support_email | escape }}">{{ support_email | escape }}</a> ou appelez le {{ shop.phone | default: '07 53 27 70 26' }}.</div></details>
   </div>
 </section>
 {% schema %}{"name":"Questions fréquentes","settings":[],"presets":[{"name":"Questions fréquentes"}]}{% endschema %}

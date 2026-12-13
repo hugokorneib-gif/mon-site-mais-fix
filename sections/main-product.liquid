@@ -11,7 +11,11 @@
   </div>
   <div class="product-layout__details">
     <p class="eyebrow">{{ product.vendor | default: shop.name | escape }}</p><h1>{{ product.title | escape }}</h1>
+    {% render 'product-spec-summary', product: product %}
     <p class="product-layout__price"><span data-variant-price>{{ selected_variant.price | money }}</span><s class="price--compare" data-variant-compare{% unless selected_variant.compare_at_price > selected_variant.price %} hidden{% endunless %}>{% if selected_variant.compare_at_price > selected_variant.price %}{{ selected_variant.compare_at_price | money }}{% endif %}</s></p>
+    {% assign product_rating = product.metafields.reviews.rating.value %}{% assign product_rating_count = product.metafields.reviews.rating_count.value %}
+    <div class="product-rating" aria-label="Avis clients">{% if product_rating != blank and product_rating_count != blank and product_rating_count > 0 %}<span aria-hidden="true">{% for i in (1..5) %}{% if i <= product_rating %}★{% else %}☆{% endif %}{% endfor %}</span> <span>{{ product_rating }}/5 · {{ product_rating_count }} avis authentiques</span>{% else %}<span class="product-rating__empty">Aucun avis client publié pour le moment.</span>{% endif %}</div>
+    {% for block in section.blocks %}{% render block %}{% endfor %}
     <div class="product-trust" aria-label="Informations de confiance"><span><b aria-hidden="true">✓</b> Paiement sécurisé</span><span><b aria-hidden="true">✓</b> Délai confirmé avant expédition</span><span><b aria-hidden="true">✓</b> Retours selon conditions légales</span></div>
     {% form 'product', product, id: product_form_id %}
       {% if product.variants.size > 1 %}<div class="field"><label for="VariantSelect-{{ section.id }}">{{ 'products.choose_option' | t }}</label><select id="VariantSelect-{{ section.id }}" name="id" data-variant-select>{% for variant in product.variants %}<option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | escape }}{% endif %}" data-available="{{ variant.available }}"{% if variant.id == selected_variant.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }}{% unless variant.available %} — {{ 'products.sold_out' | t }}{% endunless %}</option>{% endfor %}</select></div>{% else %}<input type="hidden" name="id" value="{{ selected_variant.id }}">{% endif %}
@@ -21,12 +25,11 @@
     {% endform %}
     <div class="product-details">
       <details open><summary>Caractéristiques et description</summary><div class="product-details__content product-description rte">{{ product.description }}</div></details>
-      <details><summary>Livraison</summary><div class="product-details__content">Le délai et les frais de livraison sont confirmés avant expédition selon le produit et la destination. Consultez la <a href="/pages/livraison">page Livraison</a>.</div></details>
+      <details><summary>Livraison</summary><div class="product-details__content"><ul><li>Standard : {{ settings.shipping_standard_price | default: '7,99 €' }}</li><li>Standard offerte dès {{ settings.shipping_free_threshold | default: '65 €' }} d’achat</li><li>Express : {{ settings.shipping_express_price | default: '10,99 €' }}</li>{% if settings.shipping_delivery_time != blank %}<li>Délai indicatif : {{ settings.shipping_delivery_time | escape }}</li>{% else %}<li>Délai : confirmé avant expédition, car aucun délai de transit vérifié n’est configuré dans Shopify.</li>{% endif %}</ul><a href="/pages/livraison">Voir les conditions de livraison</a>.</div></details>
       <details><summary>Retours et rétractation</summary><div class="product-details__content">Les retours sont encadrés par les conditions légales applicables. Consultez la <a href="/pages/retours-et-retractation">page Retours et rétractation</a>.</div></details>
       <details><summary>Garantie</summary><div class="product-details__content">Les garanties légales applicables sont détaillées sur la <a href="/pages/garanties">page Garanties</a>.</div></details>
-      <details><summary>Une question avant l’achat ?</summary><div class="product-details__content">Contactez WattUrban à <a href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a> ou au {{ shop.phone | default: '07 53 27 70 26' }}.</div></details>
+      <details><summary>Une question avant l’achat ?</summary><div class="product-details__content">{% assign support_email = settings.support_email | default: shop.email %}Contactez WattUrban à <a href="mailto:{{ support_email | escape }}">{{ support_email | escape }}</a> ou au {{ shop.phone | default: '07 53 27 70 26' }}.</div></details>
     </div>
-    {% for block in section.blocks %}{% render block %}{% endfor %}
     {% assign accessories_collection = collections['electric-scooter-accessories'] %}
     {% unless product.collections contains accessories_collection %}
       {% if accessories_collection != blank and accessories_collection.products_count > 0 %}

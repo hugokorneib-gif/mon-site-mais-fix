@@ -34,7 +34,7 @@
       <a href="/pages/retours-et-retractation">Retours et rétractation</a>
       <a href="/pages/garanties">Garanties</a>
       <a href="{{ routes.root_url }}#faq">FAQ</a>
-      {% if shop.email != blank %}<a href="mailto:{{ shop.email | escape }}">Contact</a>{% endif %}
+      {% assign support_email = settings.support_email | default: shop.email %}{% if support_email != blank %}<a href="mailto:{{ support_email | escape }}">Contact</a>{% endif %}
     </div>
   </div>
 </footer>

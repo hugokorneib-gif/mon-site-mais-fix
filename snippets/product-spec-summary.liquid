@@ -1,0 +1,6 @@
+{% assign product_text = product.description | strip_html | downcase %}
+<div class="product-spec-summary" aria-label="Résumé des caractéristiques">
+  <span><strong>Pliable</strong> : {% if product_text contains 'pliable' %}Oui{% else %}À confirmer{% endif %}</span>
+  <span><strong>Autonomie</strong> : {% if product_text contains 'autonomie' %}voir la fiche{% else %}Non renseignée{% endif %}</span>
+  <span><strong>Poids</strong> : {% if product_text contains 'poids' %}voir la fiche{% else %}Non renseigné{% endif %}</span>
+</div>

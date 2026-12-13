@@ -6,6 +6,7 @@
   <div class="product-card__info">
     {% if product.vendor != blank %}<p class="product-card__vendor">{{ product.vendor | escape }}</p>{% endif %}
     <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {% render 'product-spec-summary', product: product %}
     <div class="product-card__price">{% render 'price', product: product %}</div>
   </div>
 </article>

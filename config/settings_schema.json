@@ -27,6 +27,16 @@
     ]
   },
   {
+    "name": "Contact et livraison",
+    "settings": [
+      { "type": "text", "id": "support_email", "label": "E-mail support de la marque", "default": "", "info": "Laisser vide pour utiliser l’e-mail configuré dans Shopify." },
+      { "type": "text", "id": "shipping_standard_price", "label": "Livraison standard", "default": "7,99 €" },
+      { "type": "text", "id": "shipping_free_threshold", "label": "Seuil de livraison standard offerte", "default": "65 €" },
+      { "type": "text", "id": "shipping_express_price", "label": "Livraison express", "default": "10,99 €" },
+      { "type": "text", "id": "shipping_delivery_time", "label": "Délai de livraison", "default": "", "info": "Ne renseigner qu’un délai réellement vérifié." }
+    ]
+  },
+  {
     "name": "Affichage",
     "settings": [
       { "type": "checkbox", "id": "show_currency_code", "label": "Afficher le code devise", "default": false }
