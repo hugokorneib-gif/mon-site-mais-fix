@@ -2,7 +2,7 @@
   "sections": {
     "hero": { "type": "hero", "settings": {} },
     "values": { "type": "value-strip", "blocks": { "value1": { "type": "message", "settings": { "text": "Paiement sécurisé" } }, "value2": { "type": "message", "settings": { "text": "Délai confirmé avant expédition" } }, "value3": { "type": "message", "settings": { "text": "Retours selon conditions légales" } } }, "block_order": ["value1", "value2", "value3"], "settings": {} },
-    "collections": { "type": "explore-collections", "blocks": { "scooters": { "type": "collection", "settings": { "collection": "nos-modeles", "title": "Trottinettes électriques" } }, "accessories": { "type": "collection", "settings": { "collection": "electric-scooter-accessories", "title": "Accessoires de mobilité" } } }, "block_order": ["scooters", "accessories"], "settings": {} },
+    "collections": { "type": "product-needs", "blocks": { "offroad": { "type": "need", "settings": { "kicker": "Pour les chemins", "title": "Tout-terrain", "filter": "offroad" } }, "foldable": { "type": "need", "settings": { "kicker": "Pour le quotidien", "title": "Pliable et urbain", "filter": "foldable" } }, "dual": { "type": "need", "settings": { "kicker": "Pour plus de répondant", "title": "Double moteur", "filter": "dual" } }, "voltage": { "type": "need", "settings": { "kicker": "Pour plus d’autonomie", "title": "48 V longue autonomie", "filter": "48v" } } }, "block_order": ["offroad", "foldable", "dual", "voltage"], "settings": {} },
     "featured": { "type": "featured-collection", "settings": {} },
     "promo": { "type": "promo-offer", "settings": {} },
     "about": { "type": "about-story", "settings": {} },

@@ -4,8 +4,50 @@
     <div class="collection-toolbar"><span>{{ 'collections.products_count' | t: count: collection.products_count }}</span>
       <form method="get"><label for="SortBy">{{ 'collections.sort_by' | t }}</label> <select id="SortBy" name="sort_by" onchange="this.form.submit()">{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}{% for option in collection.sort_options %}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}</select></form>
     </div>
-    {% if collection.products_count > 0 %}<div class="product-grid">{% for product in collection.products %}{% render 'product-card', product: product %}{% endfor %}</div>{% else %}<div class="empty-state"><h2>{{ 'collections.empty' | t }}</h2><p>Les articles de cette collection apparaîtront ici dès leur publication dans Shopify.</p></div>{% endif %}
+    {% if collection.products_count > 0 %}
+      <div class="catalog-filters" data-catalog-filters>
+        <div class="catalog-filters__head"><div><p class="eyebrow">Affiner votre recherche</p><p class="catalog-filters__active" data-active-filter>Tout afficher</p></div><button class="text-link catalog-filters__reset" type="button" data-reset-filters>Réinitialiser</button></div>
+        <div class="catalog-filters__fields">
+          <label>Usage ou caractéristique<select data-filter="usage"><option value="all">Tous les usages</option><option value="foldable">Pliable</option><option value="offroad">Tout-terrain</option><option value="dual">Double moteur</option></select></label>
+          <label>Tension<select data-filter="voltage"><option value="all">Toutes les tensions</option><option value="48v">48 V</option></select></label>
+          <label>Prix<select data-filter="price"><option value="all">Tous les prix</option><option value="under500">Moins de 500 €</option><option value="500to800">500 à 800 €</option><option value="over800">Plus de 800 €</option></select></label>
+        </div>
+      </div>
+      <div class="product-grid" data-product-grid>{% for product in collection.products %}{% assign product_tags = product.tags | join: ' ' | downcase %}{% assign product_text = product.title | append: ' ' | append: product.product_type | append: ' ' | append: product_tags | downcase %}<div class="product-grid__item" data-product-card data-foldable="{% if product.metafields.watturban.spec_foldable.value == 'Oui' or product_text contains 'pliable' %}true{% else %}false{% endif %}" data-offroad="{% if product_text contains 'tout-terrain' or product_text contains 'off-road' %}true{% else %}false{% endif %}" data-dual="{% if product_text contains 'double moteur' or product_text contains 'dual motor' %}true{% else %}false{% endif %}" data-48v="{% if product_text contains '48 v' or product_text contains '48v' %}true{% else %}false{% endif %}" data-price="{{ product.price }}">{% render 'product-card', product: product %}</div>{% endfor %}</div><p class="catalog-filters__empty" data-filter-empty hidden>Aucun modèle ne correspond à ces critères. Essayez une autre combinaison.</p>
+    {% else %}<div class="empty-state"><h2>{{ 'collections.empty' | t }}</h2><p>Les articles de cette collection apparaîtront ici dès leur publication dans Shopify.</p></div>{% endif %}
     {% if paginate.pages > 1 %}<nav class="pagination" aria-label="Pagination">{% if paginate.previous %}<a href="{{ paginate.previous.url }}" aria-label="Page précédente">←</a>{% endif %}{% for part in paginate.parts %}{% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>{% else %}<span{% if part.title == paginate.current_page %} class="current" aria-current="page"{% endif %}>{{ part.title }}</span>{% endif %}{% endfor %}{% if paginate.next %}<a href="{{ paginate.next.url }}" aria-label="Page suivante">→</a>{% endif %}</nav>{% endif %}
   {% endpaginate %}
 </div>
-{% schema %}{"name":"Collection principale","settings":[{"type":"range","id":"products_per_page","min":4,"max":48,"step":4,"label":"Produits par page","default":16}]}{% endschema %}
+<script>
+  (() => {
+    const root = document.querySelector('[data-catalog-filters]');
+    if (!root) return;
+    const cards = [...document.querySelectorAll('[data-product-card]')];
+    const active = root.querySelector('[data-active-filter]');
+    const empty = document.querySelector('[data-filter-empty]');
+    const controls = [...root.querySelectorAll('[data-filter]')];
+    const params = new URLSearchParams(window.location.search);
+    controls.forEach((control) => { const value = params.get(control.dataset.filter); if (value && [...control.options].some((option) => option.value === value)) control.value = value; });
+    const apply = (writeUrl = true) => {
+      const values = Object.fromEntries(controls.map((control) => [control.dataset.filter, control.value]));
+      let visible = 0;
+      cards.forEach((card) => {
+        const usageMatch = values.usage === 'all' || (values.usage === 'foldable' && card.dataset.foldable === 'true') || (values.usage === 'offroad' && card.dataset.offroad === 'true') || (values.usage === 'dual' && card.dataset.dual === 'true');
+        const voltageMatch = values.voltage === 'all' || card.dataset['48v'] === 'true';
+        const price = Number(card.dataset.price || 0);
+        const priceMatch = values.price === 'all' || (values.price === 'under500' && price < 50000) || (values.price === '500to800' && price >= 50000 && price <= 80000) || (values.price === 'over800' && price > 80000);
+        const show = usageMatch && voltageMatch && priceMatch;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      const labels = controls.flatMap((control) => control.value === 'all' ? [] : [control.options[control.selectedIndex].text]);
+      active.textContent = labels.length ? `Filtre actif : ${labels.join(' · ')}` : 'Tout afficher';
+      empty.hidden = visible !== 0;
+      if (writeUrl) { const next = new URL(window.location.href); controls.forEach((control) => control.value === 'all' ? next.searchParams.delete(control.dataset.filter) : next.searchParams.set(control.dataset.filter, control.value)); window.history.replaceState({}, '', next); }
+    };
+    controls.forEach((control) => control.addEventListener('change', () => apply()));
+    root.querySelector('[data-reset-filters]').addEventListener('click', () => { controls.forEach((control) => { control.value = 'all'; }); apply(); });
+    apply(false);
+  })();
+</script>
+{% schema %}{"name":"Collection principale","settings":[{"type":"range","id":"products_per_page","min":4,"max":48,"step":4,"label":"Produits par page","default":48}]}{% endschema %}

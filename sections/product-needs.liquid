@@ -1,0 +1,30 @@
+{% assign models = collections['nos-modeles'] %}
+<section class="page-width section product-needs">
+  <div class="section__heading">
+    <div><p class="eyebrow">Choisir par usage</p><h2>Commencez par<br><em>votre besoin.</em></h2></div>
+    <p class="section__intro">Des raccourcis simples pour trouver un modèle selon votre trajet, votre terrain ou la puissance recherchée.</p>
+  </div>
+  <div class="needs-grid">
+    {% for block in section.blocks %}
+      {% assign representative = blank %}
+      {% for product in models.products %}
+        {% assign searchable = product.title | append: ' ' | append: product.product_type | downcase %}
+        {% if block.settings.filter == 'offroad' and searchable contains 'tout-terrain' %}{% assign representative = product %}{% break %}{% endif %}
+        {% if block.settings.filter == 'foldable' and product.metafields.watturban.spec_foldable.value == 'Oui' %}{% assign representative = product %}{% break %}{% endif %}
+        {% if block.settings.filter == 'dual' and searchable contains 'double moteur' %}{% assign representative = product %}{% break %}{% endif %}
+        {% if block.settings.filter == '48v' and searchable contains '48 v' %}{% assign representative = product %}{% break %}{% endif %}
+      {% endfor %}
+      {% assign filter_parameter = 'usage' %}{% if block.settings.filter == '48v' %}{% assign filter_parameter = 'voltage' %}{% endif %}<a class="need-tile" href="{{ models.url | default: routes.all_products_collection_url }}?{{ filter_parameter }}={{ block.settings.filter | escape }}" {{ block.shopify_attributes }}>
+        <div class="need-tile__image">
+          {% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400, 700, 1000', sizes: '(min-width: 901px) 25vw, 50vw', loading: 'lazy', alt: block.settings.title }}
+          {% elsif representative != blank and representative.featured_image != blank %}{{ representative.featured_image | image_url: width: 1000 | image_tag: widths: '400, 700, 1000', sizes: '(min-width: 901px) 25vw, 50vw', loading: 'lazy', alt: representative.title }}
+          {% else %}<img src="{{ 'watturban-scooter.webp' | asset_url }}" alt="Trottinette électrique WattUrban" width="1000" height="800" loading="lazy">{% endif %}
+        </div>
+        <div class="need-tile__copy"><p class="eyebrow">{{ block.settings.kicker | escape }}</p><h3>{{ block.settings.title | escape }}</h3><span class="text-link">Voir la sélection ↗</span></div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{"name":"Besoins mobilité","settings":[],"blocks":[{"type":"need","name":"Besoin","settings":[{"type":"text","id":"kicker","label":"Sur-titre","default":"Pour votre trajet"},{"type":"text","id":"title","label":"Titre","default":"Tout-terrain"},{"type":"select","id":"filter","label":"Filtre associé","options":[{"value":"offroad","label":"Tout-terrain"},{"value":"foldable","label":"Pliable"},{"value":"dual","label":"Double moteur"},{"value":"48v","label":"48 V"}],"default":"offroad"},{"type":"image_picker","id":"image","label":"Visuel personnalisé"}]}],"max_blocks":4,"presets":[{"name":"Besoins mobilité","blocks":[{"type":"need","settings":{"kicker":"Pour les chemins","title":"Tout-terrain","filter":"offroad"}},{"type":"need","settings":{"kicker":"Pour le quotidien","title":"Pliable et urbain","filter":"foldable"}},{"type":"need","settings":{"kicker":"Pour plus de répondant","title":"Double moteur","filter":"dual"}},{"type":"need","settings":{"kicker":"Pour plus d’autonomie","title":"48 V longue autonomie","filter":"48v"}}]}]}
+{% endschema %}
